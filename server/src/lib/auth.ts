@@ -42,7 +42,7 @@ export const auth = betterAuth({
         },
     },
 
-    plugins: [bearer()],
+    plugins: [bearer(), openAPI()],
     trustedOrigins: [
         'http://localhost:3000',
         'http://localhost:3001',

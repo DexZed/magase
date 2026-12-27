@@ -1,4 +1,5 @@
-import Image from "next/image";
+
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -11,7 +12,7 @@ export default function Home() {
               Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem
               quasi. In deleniti eaque aut repudiandae et a id nisi.
             </p>
-            <button className="btn bg-[#C0C0C0] text-black hover:bg-[#E0E0E0]">Get Started</button>
+            <Link href="/auth/register" className="btn bg-[#C0C0C0] text-black hover:bg-[#E0E0E0]">Get Started</Link>
           </div>
         </div>
       </div>
