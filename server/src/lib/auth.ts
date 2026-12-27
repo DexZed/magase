@@ -1,0 +1,61 @@
+import { betterAuth } from 'better-auth/minimal';
+import { prismaAdapter } from 'better-auth/adapters/prisma';
+import { bearer, openAPI } from 'better-auth/plugins';
+import { prisma } from './utils.js';
+
+
+export const auth = betterAuth({
+    database: prismaAdapter(prisma, {
+        provider: 'postgresql',
+    }),
+    baseURL: {
+        allowedHosts: ['localhost:*', '*.vercel.app', '*.onrender.com'],
+        protocol: process.env.NODE_ENV! === 'production' ? 'https' : 'http',
+    },
+    emailAndPassword: {
+        enabled: true,
+    },
+    user: {
+        additionalFields: {
+            role: {
+                type: ['student', 'teacher', 'admin'],
+                required: true,
+                defaultValue: 'student',
+                input: true, // Allow role to be set during registration
+            },
+        },
+    },
+    session: {
+        cookieCache: {
+            enabled: true,
+            maxAge: 60, // 1 minute
+        },
+    },
+    advanced: {
+        database: {
+            joins: true,
+        },
+        defaultCookieAttributes: {
+            sameSite: 'none',
+            secure: true,
+            partitioned: true,
+        },
+    },
+
+    plugins: [bearer()],
+    trustedOrigins: [
+        'http://localhost:3000',
+        'http://localhost:3001',
+        'https://*.vercel.app',
+        'https://*.onrender.com',
+        'chrome-extension://',
+        'vscode-webview://',
+    ],
+
+    socialProviders: {
+        google: {
+            clientId: process.env.GOOGLE_CLIENT_ID as string,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+        },
+    },
+});
