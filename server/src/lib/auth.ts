@@ -1,7 +1,7 @@
 import { betterAuth } from 'better-auth/minimal';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { bearer, openAPI } from 'better-auth/plugins';
-import { prisma } from './utils.js';
+import { prisma } from './prisma.js';
 
 
 export const auth = betterAuth({

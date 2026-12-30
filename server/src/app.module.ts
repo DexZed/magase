@@ -7,12 +7,15 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { ZodValidationPipe } from 'nestjs-zod';
 import { TransformInterceptor } from './interceptors/transform.interceptor.js';
+import { PaymentsModule } from './payments/payments.module.js';
 @Module({
   imports: [AuthModule.forRoot({ auth }),
 
   ConfigModule.forRoot({
     isGlobal: true,
-  })],
+  }),
+
+  PaymentsModule],
   controllers: [AppController],
   providers: [AppService,
     {
